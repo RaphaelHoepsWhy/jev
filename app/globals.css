@@ -10,19 +10,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --animate-alarm: alarm 0.8s ease-in-out infinite;
-
-  @keyframes alarm {
-    0%,
-    100% {
-      transform: rotate(-12deg) scale(1);
-      filter: drop-shadow(0 0 0 rgb(239 68 68 / 0));
-    }
-    50% {
-      transform: rotate(12deg) scale(1.1);
-      filter: drop-shadow(0 0 24px rgb(239 68 68 / 0.9));
-    }
-  }
 }
 
 @media (prefers-color-scheme: dark) {

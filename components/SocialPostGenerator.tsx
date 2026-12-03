@@ -10,6 +10,7 @@ import { SITE_IDEAS } from "@/lib/baaderContent"
 import { FIGMA_BACKGROUNDS, type Background, type PostIdea } from "@/lib/social"
 
 const STEPS = ["Pick a topic", "Pick a background", "Edit & export"]
+const IDEAS_PER_SECTION = 4
 
 type SocialPostGeneratorProps = {
   ideas: PostIdea[]
@@ -52,21 +53,20 @@ export default function SocialPostGenerator({
       {step === 0 && (
         <div className="flex flex-col gap-10">
           <section className="flex flex-col gap-4">
-            <p className="text-sm text-neutral-500">
-              Currently on baadertrading.de
-            </p>
+            <h3 className="text-xl">Currently on baadertrading.de</h3>
             <IdeaPicker
-              ideas={SITE_IDEAS}
+              ideas={SITE_IDEAS.slice(0, IDEAS_PER_SECTION)}
               selectedId={idea?.id}
               onSelect={chooseIdea}
             />
           </section>
           <section className="flex flex-col gap-4">
-            <p className="text-sm text-neutral-500">
-              Suggested from the latest SEC filings.{note && ` ${note}`}
-            </p>
+            <div className="flex flex-col gap-1">
+              <h3 className="text-xl">Suggested from the latest SEC filings</h3>
+              {note && <p className="text-sm text-neutral-500">{note}</p>}
+            </div>
             <IdeaPicker
-              ideas={ideas}
+              ideas={ideas.slice(0, IDEAS_PER_SECTION)}
               selectedId={idea?.id}
               onSelect={chooseIdea}
             />
