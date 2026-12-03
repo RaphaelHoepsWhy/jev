@@ -7,13 +7,7 @@ function getNote(live: boolean) {
   return undefined
 }
 
-type SocialPostLoaderProps = {
-  variant: "single" | "carousel"
-}
-
-export default async function SocialPostLoader({
-  variant,
-}: SocialPostLoaderProps) {
+export default async function SocialPostLoader() {
   const [{ ideas, live }, datoBackgrounds] = await Promise.all([
     getPostIdeas(),
     getDatoBackgrounds(),
@@ -24,7 +18,6 @@ export default async function SocialPostLoader({
       ideas={ideas}
       datoBackgrounds={datoBackgrounds}
       note={getNote(live)}
-      variant={variant}
     />
   )
 }

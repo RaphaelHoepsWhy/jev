@@ -15,7 +15,7 @@ export default function TradingDemoSliderPage() {
           <p className="text-sm text-neutral-500">Reading SEC filings…</p>
         }
       >
-        <SocialPostLoader variant="carousel" />
+        <SocialPostLoader />
       </Suspense>
     </main>
   )

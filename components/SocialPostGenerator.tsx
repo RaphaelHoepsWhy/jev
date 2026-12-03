@@ -4,7 +4,6 @@ import { useState } from "react"
 import BackgroundPicker from "@/components/BackgroundPicker"
 import IdeaPicker from "@/components/IdeaPicker"
 import CarouselEditor from "@/components/CarouselEditor"
-import SinglePostEditor from "@/components/SinglePostEditor"
 import StepHeader from "@/components/StepHeader"
 import { SITE_IDEAS } from "@/lib/baaderContent"
 import { FIGMA_BACKGROUNDS, type Background, type PostIdea } from "@/lib/social"
@@ -16,19 +15,16 @@ type SocialPostGeneratorProps = {
   ideas: PostIdea[]
   datoBackgrounds: Background[]
   note?: string
-  variant: "single" | "carousel"
 }
 
 export default function SocialPostGenerator({
   ideas,
   datoBackgrounds,
   note,
-  variant,
 }: SocialPostGeneratorProps) {
   const [step, setStep] = useState(0)
   const [idea, setIdea] = useState<PostIdea>()
   const [background, setBackground] = useState<Background>()
-  const Editor = variant === "carousel" ? CarouselEditor : SinglePostEditor
   const maxReachable = (idea ? 1 : 0) + (background ? 1 : 0)
 
   function chooseIdea(nextIdea: PostIdea) {
@@ -92,7 +88,7 @@ export default function SocialPostGenerator({
       )}
 
       {step === 2 && idea && background && (
-        <Editor
+        <CarouselEditor
           key={`${idea.id}-${background.id}`}
           idea={idea}
           background={background}
