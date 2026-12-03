@@ -9,9 +9,9 @@ export default function AutomatePosts() {
   return (
     <div className="flex flex-col gap-4 bg-[#061633] p-6 text-white">
       <div className="flex flex-col gap-1">
-        <span className="text-lg">Use this post as a template</span>
+        <span className="text-lg">Automate this kind of post</span>
         <span className="text-sm text-white/70">
-          Create automated posts similar to this.
+          Create an AI automation that posts content similar to this.
         </span>
       </div>
       <button
