@@ -9,7 +9,6 @@ function getIdea(filing: Filing, index: number): PostIdea {
     label: `SEC Filing · ${filing.form} · ${filing.company}`,
     meta: `${filing.form} · ${filing.company} · ${filing.filedAt}`,
     url: filing.url,
-    linkLabel: "View filing on SEC EDGAR",
     headline: `${filing.company} files ${filing.form}`,
     caption: `${filing.company} submitted a ${filing.form} to the SEC on ${filing.filedAt}. Here is what that filing type tells investors.`,
     hashtags: ["SEC", "Stocks", filing.form.replace(/\W/g, "")],

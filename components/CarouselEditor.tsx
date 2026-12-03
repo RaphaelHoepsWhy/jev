@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import AutomatePosts from "@/components/AutomatePosts"
 import CaptionField from "@/components/CaptionField"
 import PostActions from "@/components/PostActions"
 import PostPreview from "@/components/PostPreview"
@@ -90,12 +91,11 @@ export default function CarouselEditor({
       <div className="flex max-w-xl flex-col gap-4">
         <CaptionField value={caption} onChange={setCaption} />
         <PostActions
-          idea={idea}
-          caption={caption}
           downloadLabel={`Download ${slides.length} slides`}
           onDownload={downloadAll}
         />
         <SchedulePost />
+        <AutomatePosts />
       </div>
     </section>
   )

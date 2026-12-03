@@ -20,12 +20,12 @@ export default function SchedulePost() {
 
   if (scheduled) {
     return (
-      <div className="flex flex-col gap-2 border border-neutral-900 p-4 text-sm">
+      <div className="flex flex-col gap-2 bg-[#061633] p-6 text-sm text-white">
         <span>✓ Scheduled on {scheduled}</span>
         <button
           type="button"
           onClick={() => setScheduled(undefined)}
-          className="cursor-pointer self-start text-neutral-500 underline underline-offset-4"
+          className="cursor-pointer self-start text-white/70 underline underline-offset-4 hover:text-white"
         >
           Change
         </button>
@@ -34,13 +34,13 @@ export default function SchedulePost() {
   }
 
   return (
-    <div className="flex flex-col gap-3 border border-neutral-200 p-4 text-sm">
-      <span className="text-neutral-500">Schedule</span>
+    <div className="flex flex-col gap-4 bg-[#061633] p-6 text-sm text-white [color-scheme:dark]">
+      <span className="text-base">Schedule</span>
       <div className="flex flex-wrap gap-2">
         <select
           value={channel}
           onChange={(event) => setChannel(event.target.value)}
-          className="border border-neutral-200 p-2"
+          className="border border-white/30 bg-[#061633] p-2"
         >
           {CHANNELS.map((option) => (
             <option key={option}>{option}</option>
@@ -50,7 +50,7 @@ export default function SchedulePost() {
           type="datetime-local"
           value={time}
           onChange={(event) => setTime(event.target.value)}
-          className="border border-neutral-200 p-2"
+          className="border border-white/30 bg-transparent p-2"
         />
         <button
           type="button"
@@ -59,7 +59,7 @@ export default function SchedulePost() {
               `${channel}, ${new Date(time).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })}`,
             )
           }
-          className="cursor-pointer bg-neutral-900 px-4 py-2 text-white hover:bg-neutral-700"
+          className="cursor-pointer bg-white px-4 py-2 text-[#061633] hover:bg-blue-100"
         >
           Schedule post
         </button>

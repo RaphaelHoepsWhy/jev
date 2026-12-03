@@ -72,7 +72,7 @@ export default function SocialPostGenerator({
       {step === 1 && (
         <section className="flex flex-col gap-8">
           <BackgroundPicker
-            title="Brand backgrounds (Figma)"
+            title="Brand backgrounds"
             backgrounds={FIGMA_BACKGROUNDS}
             selectedId={background?.id}
             onSelect={chooseBackground}

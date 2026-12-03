@@ -115,5 +115,4 @@ export const SITE_IDEAS: PostIdea[] = SITE_ITEMS.map((item, index) => ({
   caption: item.teaser ?? item.title,
   hashtags: item.hashtags,
   url: `${SITE}${item.path}`,
-  linkLabel: "View on baadertrading.de",
 }))

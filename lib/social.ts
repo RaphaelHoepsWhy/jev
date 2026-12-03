@@ -15,7 +15,6 @@ export type PostIdea = {
   caption: string
   hashtags: string[]
   url: string
-  linkLabel: string
 }
 
 export type Background = {
