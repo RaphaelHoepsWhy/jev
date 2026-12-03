@@ -2,9 +2,8 @@ import SocialPostGenerator from "@/components/SocialPostGenerator"
 import { getDatoBackgrounds } from "@/lib/datoBackgrounds"
 import { getPostIdeas } from "@/lib/postIdeas"
 
-function getNote(live: boolean, generated: boolean) {
+function getNote(live: boolean) {
   if (!live) return "Sample filings (set SEC_USER_AGENT for live EDGAR data)."
-  if (!generated) return "AI unavailable, showing template ideas."
   return undefined
 }
 
@@ -15,7 +14,7 @@ type SocialPostLoaderProps = {
 export default async function SocialPostLoader({
   variant,
 }: SocialPostLoaderProps) {
-  const [{ ideas, live, generated }, datoBackgrounds] = await Promise.all([
+  const [{ ideas, live }, datoBackgrounds] = await Promise.all([
     getPostIdeas(),
     getDatoBackgrounds(),
   ])
@@ -24,7 +23,7 @@ export default async function SocialPostLoader({
     <SocialPostGenerator
       ideas={ideas}
       datoBackgrounds={datoBackgrounds}
-      note={getNote(live, generated)}
+      note={getNote(live)}
       variant={variant}
     />
   )
