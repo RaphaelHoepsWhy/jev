@@ -7,13 +7,21 @@ export default function AutomatePosts() {
   const [automated, setAutomated] = useState(false)
 
   return (
-    <button
-      type="button"
-      onClick={() => setAutomated(true)}
-      disabled={automated}
-      className="cursor-pointer bg-[#061633] px-6 py-5 text-left text-lg text-white hover:bg-[#0c2550] disabled:cursor-default disabled:hover:bg-[#061633]"
-    >
-      {automated ? "✓ Automation enabled" : "Automate posts like this →"}
-    </button>
+    <div className="flex flex-col gap-4 bg-[#061633] p-6 text-white">
+      <div className="flex flex-col gap-1">
+        <span className="text-lg">Use this post as a template</span>
+        <span className="text-sm text-white/70">
+          Create automated posts similar to this.
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={() => setAutomated(true)}
+        disabled={automated}
+        className="cursor-pointer self-start bg-white px-4 py-2 text-sm text-[#061633] hover:bg-blue-100 disabled:cursor-default disabled:hover:bg-white"
+      >
+        {automated ? "✓ Automation enabled" : "Automate →"}
+      </button>
+    </div>
   )
 }

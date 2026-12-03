@@ -35,7 +35,7 @@ export default function SchedulePost() {
 
   return (
     <div className="flex flex-col gap-4 bg-[#061633] p-6 text-sm text-white [color-scheme:dark]">
-      <span className="text-base">Schedule</span>
+      <span className="text-base">Post this</span>
       <div className="flex flex-wrap gap-2">
         <select
           value={channel}
