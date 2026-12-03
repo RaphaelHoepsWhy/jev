@@ -17,6 +17,6 @@ function getIdea(filing: Filing, index: number): PostIdea {
 }
 
 export async function getPostIdeas() {
-  const { filings, live } = await getLatestFilings(FILING_COUNT)
-  return { ideas: filings.map(getIdea), live }
+  const { filings } = await getLatestFilings(FILING_COUNT)
+  return filings.map(getIdea)
 }

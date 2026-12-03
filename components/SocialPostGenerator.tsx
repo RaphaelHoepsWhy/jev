@@ -14,13 +14,11 @@ const IDEAS_PER_SECTION = 4
 type SocialPostGeneratorProps = {
   ideas: PostIdea[]
   datoBackgrounds: Background[]
-  note?: string
 }
 
 export default function SocialPostGenerator({
   ideas,
   datoBackgrounds,
-  note,
 }: SocialPostGeneratorProps) {
   const [step, setStep] = useState(0)
   const [idea, setIdea] = useState<PostIdea>()
@@ -47,9 +45,11 @@ export default function SocialPostGenerator({
       />
 
       {step === 0 && (
-        <div className="flex flex-col gap-10">
+        <div className="mt-6 flex flex-col gap-14">
           <section className="flex flex-col gap-4">
-            <h3 className="text-xl">Currently on baadertrading.de</h3>
+            <h3 className="text-xl underline underline-offset-4">
+              Currently on baadertrading.de
+            </h3>
             <IdeaPicker
               ideas={SITE_IDEAS.slice(0, IDEAS_PER_SECTION)}
               selectedId={idea?.id}
@@ -57,10 +57,9 @@ export default function SocialPostGenerator({
             />
           </section>
           <section className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl">Suggested from the latest SEC filings</h3>
-              {note && <p className="text-sm text-neutral-500">{note}</p>}
-            </div>
+            <h3 className="text-xl underline underline-offset-4">
+              Suggested from the latest SEC filings
+            </h3>
             <IdeaPicker
               ideas={ideas.slice(0, IDEAS_PER_SECTION)}
               selectedId={idea?.id}
